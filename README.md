@@ -27,8 +27,11 @@
 
 | What you do in Discord | What you get back (in about 2–3 minutes) |
 |---|---|
-| `/cv` | Your **general-purpose CV**: no headline, no closing declaration, ready for any job |
-| `/cv role:Associate Software Engineer company:Acme` | A CV with that headline, and a closing declaration naming the company |
+| `/cv` | Your **general-purpose CV** for any job: no headline, no company and no closing declaration. Your saved role isn't used. |
+| `/cv role:Associate Software Engineer` | That headline, with a generic declaration ("…serve in your esteemed organization") |
+| `/cv role:Associate Software Engineer company:Acme` | That headline, with a declaration naming the company |
+| `/cv … declaration:Show` or `declaration:Hide` | The declaration shown or hidden, whatever the role |
+| `/cv use_saved:true` | A blank role or company is filled from the ones saved in resume-admin |
 | `/cv … job_description:<paste the post>` | The projects and bullets most relevant to that post are picked from your saved resume (nothing is invented) |
 | `/cv … template:Apex (ATS)` · `private:true` | Any of the six templates for this CV only · a reply only you can see |
 | Right-click a job post → **Apps → Generate tailored CV** | Gemini reads the role and company from the post, then a CV tailored to it |
