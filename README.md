@@ -8,10 +8,110 @@
 ![Puppeteer](https://img.shields.io/badge/Puppeteer-PDF_render-40B5A4?style=for-the-badge&logo=puppeteer&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-admin_dashboard-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![AI](https://img.shields.io/badge/AI-bullet_generation-8A2BE2?style=for-the-badge&logo=openai&logoColor=white)
+![Discord](https://img.shields.io/badge/Discord-CV_bot-5865F2?style=for-the-badge&logo=discord&logoColor=white)
 
 </div>
 
 ---
+
+## 🤖 New: get your CV from Discord
+
+> **Type `/cv` in Discord and the bot replies with your latest resume PDF.**
+> Add a role, a company or a job post, and it tailors a one-off CV for that
+> application. Your saved resume isn't changed, nothing is committed, and no
+> server runs between requests.
+
+<p align="center">
+  <img src="docs/assets/discord-cv-bot-preview.svg" alt="Discord CV bot: /cv returns the PDF; right-click a job post, then Apps → Generate tailored CV" width="100%" />
+</p>
+
+| What you do in Discord | What you get back (in about 2–3 minutes) |
+|---|---|
+| `/cv` | Your **general-purpose CV**: no headline, no closing declaration, ready for any job |
+| `/cv role:Associate Software Engineer company:Acme` | A CV with that headline, and a closing declaration naming the company |
+| `/cv … job_description:<paste the post>` | The projects and bullets most relevant to that post are picked from your saved resume (nothing is invented) |
+| `/cv … template:Apex (ATS)` · `private:true` | Any of the six templates for this CV only · a reply only you can see |
+| Right-click a job post → **Apps → Generate tailored CV** | Gemini reads the role and company from the post, then a CV tailored to it |
+
+### The full flow
+
+```mermaid
+flowchart LR
+    U(["👤 You in Discord<br/>/cv or Apps → Generate tailored CV"])
+
+    subgraph DISCORD["Discord"]
+        I["Signed interaction<br/>(Ed25519)"]
+        R["Bot reply<br/>thinking… → queued → generating → ✅ PDF"]
+    end
+
+    subgraph ADMIN["resume-admin · Vercel"]
+        V{"Signature valid?<br/>Owner allowlisted?"}
+        D["Reply 'thinking…'<br/>in under 3 s"]
+        X["after(): Gemini extracts<br/>role + company from a job post"]
+        S["Seal the request<br/>AES-256-GCM"]
+    end
+
+    subgraph CORE["resume-core · GitHub Actions (public)"]
+        W["generate-discord-resume.yml<br/>open + validate the request"]
+        G["generate-pdf.js<br/>role · company · job post · template"]
+    end
+
+    DATA[("resume-data<br/>private")]
+
+    U --> I --> V
+    V -- "no" --> N["401 / 'owner only'"]
+    V -- "yes" --> D --> R
+    D --> X --> S -->|"workflow_dispatch<br/>(ciphertext only)"| W
+    DATA -->|checkout| G
+    W --> G -->|"PATCH reply + resume.pdf"| R
+
+    style DISCORD fill:#eef0ff,stroke:#5865f2,color:#111827
+    style ADMIN fill:#f5f5f5,stroke:#111827,color:#111827
+    style CORE fill:#eff6ff,stroke:#1d4ed8,color:#111827
+    style DATA fill:#fef2f2,stroke:#dc2626,color:#111827
+    style N fill:#fff7ed,stroke:#ea580c,color:#111827
+```
+
+### Step by step
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor You
+    participant Discord
+    participant Admin as resume-admin<br/>/api/discord/interactions
+    participant Gemini
+    participant Actions as resume-core<br/>GitHub Actions
+    participant Data as resume-data (private)
+
+    You->>Discord: /cv role company job_description
+    Discord->>Admin: POST interaction (Ed25519-signed)
+    Admin->>Admin: verify signature, allowlisted user?
+    Admin-->>Discord: type 5 "thinking…" (under 3 s)
+    opt Apps → Generate tailored CV
+        Admin->>Gemini: job post text (treated as data)
+        Gemini-->>Admin: { role, company }
+    end
+    Admin->>Discord: edit reply "Queued your CV for …"
+    Admin->>Actions: workflow_dispatch(request_id, sealed payload)
+    Actions->>Data: checkout resume.json
+    Actions->>Discord: edit reply "Generating…"
+    Actions->>Actions: open + validate payload, generate-pdf.js
+    Actions->>Discord: edit reply "✅ ready" + resume.pdf
+    Discord-->>You: the PDF, in the same message
+```
+
+### Why it's built this way
+
+- **No server to run.** Discord calls a Vercel route only when you use a command. Discord needs an answer within 3 seconds, so the route replies first and does the slow work in `after()`.
+- **Private data in a public repo.** resume-core and its Actions logs are public, so the request goes to the workflow sealed with AES-256-GCM. The Discord token, role, company and job post never appear in clear text. The PDF goes straight back to Discord and is never uploaded as a public artifact.
+- **Only you can use it.** Each request must carry Discord's Ed25519 signature and come from a user in `DISCORD_ALLOWED_USER_IDS`. If no IDs are set, nobody can use the bot.
+- **Nothing is invented.** Tailoring only picks and orders content you've already saved. Without a role, the CV is general-purpose: no headline and no closing declaration, unless you turn the declaration on.
+- **Failures show up in Discord.** If a run fails, the reply changes to the error and a link to the run, so it doesn't stay on "thinking…".
+
+Setup (Discord application, Vercel variables, one Actions secret, command
+registration) is in
+[`resume-admin/docs/discord-cv-bot.md`](https://github.com/ChamathDilshanC/resume-admin/blob/main/docs/discord-cv-bot.md).
 
 ## What this is
 
@@ -44,6 +144,7 @@ flowchart TD
     B["GitHub Issue Form<br/>new work experience"] -->|issues: opened| E
     C["resume-admin dashboard<br/>GitHub OAuth login"] -->|Octokit commit| DATA
     C -->|workflow_dispatch| F
+    DC["Discord /cv<br/>CV bot"] -->|"sealed workflow_dispatch<br/>(via resume-admin)"| F
 
     subgraph CORE["resume-core — GitHub Actions"]
         E["Fetch repo details,<br/>languages, submodules"] --> AI["AI step:<br/>generate ATS bullet points"]
@@ -55,11 +156,13 @@ flowchart TD
     F --> G["Upload resume.pdf to Google Drive"]
     G --> W["Send resume.pdf via WhatsApp"]
     W --> H(["Always-current resume.pdf"])
+    F -.->|"one-off tailored PDF<br/>straight back to Discord"| DC
 
     style DATA fill:#fef2f2,stroke:#dc2626,color:#111827
 
     style CORE fill:#eff6ff,stroke:#1d4ed8,color:#111827
     style H fill:#dcfce7,stroke:#16a34a,color:#111827
+    style DC fill:#eef0ff,stroke:#5865f2,color:#111827
 ```
 
 ## Screenshots
@@ -134,6 +237,7 @@ Edits are committed automatically a couple of seconds after the last change, **S
 - [`implementation.md`](implementation.md) — phase-by-phase build guide
 - [`technologies-used.md`](technologies-used.md) — technology stack rationale
 - [`docs/jobmail-tailored-cv.md`](docs/jobmail-tailored-cv.md) — end-to-end tailored CV bridge and security boundaries
+- [`resume-admin/docs/discord-cv-bot.md`](https://github.com/ChamathDilshanC/resume-admin/blob/main/docs/discord-cv-bot.md) — Discord CV bot architecture, security and one-time setup
 - [`References/`](References/) — design/CSS guidelines, git workflow rules,
   AI prompt specs, and the sample resume data used to bootstrap `resume-core`
 
@@ -171,6 +275,7 @@ resume content intact.
 | ATS-oriented content | ✅ | Structured resume data |
 | JobMail attachment sync | ✅ | Latest PDF available to send |
 | JobMail tailored CV | ✅ | Isolated, short-lived role/company PDF |
+| Discord CV bot (`/cv`, Apps → Generate tailored CV) | ✅ | General-purpose or tailored PDF in the bot's reply |
 | Manual disconnect | ✅ | Immediate link revocation |
 
 <p align="center">

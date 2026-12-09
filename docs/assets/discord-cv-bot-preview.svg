@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">DevResume Discord CV bot</title>
+  <desc id="desc">Illustration: in the resume-updates channel, /cv returns the CV PDF; right-clicking a job post and choosing Apps, Generate tailored CV returns a CV tailored to that post. A timeline shows the request going from Discord through resume-admin and GitHub Actions back to Discord.</desc>
+  <defs>
+    <style>
+      text { font-family: "gg sans", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .name { fill: #f2f3f5; font-size: 15px; font-weight: 600; }
+      .time { fill: #949ba4; font-size: 12px; }
+      .body { fill: #dbdee1; font-size: 14px; }
+      .muted { fill: #949ba4; font-size: 12.5px; }
+      .opt { fill: #00a8fc; font-size: 13.5px; font-weight: 600; }
+      .val { fill: #dbdee1; font-size: 13.5px; }
+      .link { fill: #00a8fc; font-size: 14px; }
+      .step { fill: #f2f3f5; font-size: 14px; font-weight: 600; }
+      .stepsub { fill: #b5bac1; font-size: 12.5px; }
+      .label { fill: #949ba4; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+    </style>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1f22"/>
+      <stop offset="1" stop-color="#17181b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="600" rx="18" fill="url(#bg)"/>
+
+  <!-- Discord window -->
+  <rect x="24" y="24" width="760" height="552" rx="12" fill="#313338"/>
+  <path d="M24 36a12 12 0 0 1 12-12h736a12 12 0 0 1 12 12v32H24z" fill="#2b2d31"/>
+  <text x="48" y="52" fill="#80848e" font-size="20" font-weight="600">#</text>
+  <text x="68" y="52" class="name">resume-updates</text>
+  <text x="200" y="52" class="time">Resume Automation</text>
+  <line x1="24" y1="68" x2="784" y2="68" stroke="#1f2023"/>
+
+  <!-- 1. /cv command -->
+  <circle cx="60" cy="108" r="19" fill="#5865f2"/>
+  <text x="60" y="113" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">CD</text>
+  <text x="92" y="102" class="name">Chamath Dilshan</text>
+  <text x="222" y="102" class="time">Today at 9:41 AM</text>
+  <rect x="92" y="112" width="640" height="28" rx="6" fill="#2b2d31"/>
+  <text x="104" y="131" fill="#f2f3f5" font-size="13.5" font-weight="700">/cv</text>
+  <text x="138" y="131"><tspan class="opt">role</tspan><tspan class="val"> Associate Software Engineer   </tspan><tspan class="opt">company</tspan><tspan class="val"> Acme   </tspan><tspan class="opt">template</tspan><tspan class="val"> Signal (ATS)</tspan></text>
+
+  <!-- 2. bot reply with PDF -->
+  <path d="M60 156v-6a6 6 0 0 1 6-6h20" fill="none" stroke="#4e5058" stroke-width="2"/>
+  <text x="92" y="160" class="muted">Chamath Dilshan used /cv</text>
+  <circle cx="60" cy="190" r="19" fill="#23a559"/>
+  <text x="60" y="195" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">DR</text>
+  <text x="92" y="184" class="name">DevResume</text>
+  <rect x="178" y="171" width="34" height="17" rx="4" fill="#5865f2"/>
+  <text x="195" y="184" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">APP</text>
+  <text x="220" y="184" class="time">Today at 9:43 AM</text>
+  <circle cx="100" cy="203" r="8" fill="#23a559"/>
+  <path d="M96 203l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="114" y="208" class="body">Your CV for Associate Software Engineer at Acme is ready (signal-ats template).</text>
+  <rect x="92" y="220" width="440" height="62" rx="8" fill="#2b2d31" stroke="#3f4147"/>
+  <path d="M108 232h22l8 8v30a3 3 0 0 1-3 3h-27a3 3 0 0 1-3-3v-35a3 3 0 0 1 3-3z" fill="#e8eaed"/>
+  <path d="M130 232v8h8" fill="#c5c9ce"/>
+  <rect x="104" y="254" width="30" height="12" rx="2" fill="#da3e44"/>
+  <text x="119" y="263.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700">PDF</text>
+  <text x="152" y="247" class="link">Chamath Dilshan Associate Software Engineer Resume.pdf</text>
+  <text x="152" y="267" class="time">839.22 KB</text>
+
+  <!-- 3. job post + context menu -->
+  <line x1="44" y1="304" x2="764" y2="304" stroke="#3f4147"/>
+  <circle cx="60" cy="340" r="19" fill="#5865f2"/>
+  <text x="60" y="345" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">CD</text>
+  <text x="92" y="334" class="name">Chamath Dilshan</text>
+  <text x="222" y="334" class="time">Today at 10:05 AM</text>
+  <rect x="90" y="342" width="336" height="58" rx="6" fill="#2e3035"/>
+  <text x="100" y="362" class="body">Hiring: Junior DevOps Engineer at Example Labs</text>
+  <text x="100" y="384" class="muted">AWS · Terraform · Docker · CI/CD pipelines · on-call…</text>
+
+  <rect x="438" y="318" width="152" height="132" rx="8" fill="#111214" stroke="#2b2d31"/>
+  <text x="454" y="344" class="body">Reply</text>
+  <text x="454" y="370" class="body">Copy Text</text>
+  <rect x="446" y="382" width="136" height="28" rx="4" fill="#4752c4"/>
+  <text x="454" y="401" fill="#fff" font-size="14">Apps</text>
+  <path d="M566 390l5 6-5 6" fill="none" stroke="#fff" stroke-width="2"/>
+  <text x="454" y="436" class="body">Pin Message</text>
+  <rect x="596" y="376" width="178" height="40" rx="8" fill="#111214" stroke="#5865f2" stroke-width="1.5"/>
+  <text x="612" y="401" fill="#f2f3f5" font-size="14" font-weight="600">Generate tailored CV</text>
+
+  <!-- 4. bot is working on it -->
+  <circle cx="60" cy="490" r="19" fill="#23a559"/>
+  <text x="60" y="495" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">DR</text>
+  <text x="92" y="484" class="name">DevResume</text>
+  <rect x="178" y="471" width="34" height="17" rx="4" fill="#5865f2"/>
+  <text x="195" y="484" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">APP</text>
+  <text x="220" y="484" class="time">Today at 10:05 AM</text>
+  <text x="92" y="510" class="body">Generating your CV for Junior DevOps Engineer at Example Labs… this usually takes 2–3 minutes.</text>
+  <circle cx="98" cy="532" r="3.5" fill="#b5bac1" opacity="0.9"/>
+  <circle cx="110" cy="532" r="3.5" fill="#b5bac1" opacity="0.6"/>
+  <circle cx="122" cy="532" r="3.5" fill="#b5bac1" opacity="0.3"/>
+  <text x="134" y="536" class="muted">role and company read from the post by Gemini</text>
+
+  <!-- Timeline -->
+  <text x="820" y="56" class="label">WHAT HAPPENS</text>
+  <line x1="838" y1="92" x2="838" y2="436" stroke="#3f4147" stroke-width="2"/>
+
+  <circle cx="838" cy="92" r="14" fill="#5865f2"/>
+  <text x="838" y="97" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">1</text>
+  <text x="866" y="88" class="step">Discord → resume-admin</text>
+  <text x="866" y="108" class="stepsub">Signature + owner check, "thinking…" &lt; 3 s</text>
+
+  <circle cx="838" cy="178" r="14" fill="#5865f2"/>
+  <text x="838" y="183" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">2</text>
+  <text x="866" y="174" class="step">Queued (Vercel, after reply)</text>
+  <text x="866" y="194" class="stepsub">Gemini reads a job post's role + company</text>
+
+  <circle cx="838" cy="264" r="14" fill="#5865f2"/>
+  <text x="838" y="269" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">3</text>
+  <text x="866" y="260" class="step">Sealed hand-off</text>
+  <text x="866" y="280" class="stepsub">AES-256-GCM → workflow_dispatch</text>
+
+  <circle cx="838" cy="350" r="14" fill="#5865f2"/>
+  <text x="838" y="355" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">4</text>
+  <text x="866" y="346" class="step">GitHub Actions renders</text>
+  <text x="866" y="366" class="stepsub">resume-data + role · company · post · template</text>
+
+  <circle cx="838" cy="436" r="14" fill="#23a559"/>
+  <path d="M832 436l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="866" y="432" class="step">PDF lands in the reply</text>
+  <text x="866" y="452" class="stepsub">~2–3 min · no artifact · nothing saved</text>
+
+  <rect x="820" y="490" width="356" height="86" rx="10" fill="#2b2d31"/>
+  <text x="838" y="516" class="label">TRY IT</text>
+  <text x="838" y="540" fill="#f2f3f5" font-size="14" font-weight="700">/cv</text>
+  <text x="870" y="540" class="stepsub">general-purpose CV</text>
+  <text x="838" y="562" fill="#f2f3f5" font-size="14" font-weight="700">/cv role company …</text>
+  <text x="1010" y="562" class="stepsub">tailored, one-off</text>
+</svg>
