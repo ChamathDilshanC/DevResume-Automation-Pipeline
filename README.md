@@ -36,7 +36,7 @@
 ### The full flow
 
 ```mermaid
-flowchart LR
+flowchart TB
     U(["👤 You in Discord<br/>/cv or Apps → Generate tailored CV"])
 
     subgraph DISCORD["Discord"]
